@@ -1,0 +1,76 @@
+[
+  {
+    "title": "Login with valid credentials",
+    "description": "Test that users can successfully log in with valid username and password",
+    "preconditions": "User account exists and is active",
+    "postconditions": "User is logged in and redirected to dashboard",
+    "severity": 1,
+    "priority": 1,
+    "suite_id": 1,
+    "tags": ["authentication", "login", "smoke"],
+    "steps": [
+      {
+        "position": 1,
+        "action": "Navigate to login page",
+        "expected_result": "Login form is displayed"
+      },
+      {
+        "position": 2,
+        "action": "Enter valid username",
+        "expected_result": "Username is accepted"
+      },
+      {
+        "position": 3,
+        "action": "Enter valid password",
+        "expected_result": "Password is masked"
+      },
+      {
+        "position": 4,
+        "action": "Click login button",
+        "expected_result": "User is logged in and redirected to dashboard"
+      }
+    ]
+  },
+  {
+    "title": "Login with invalid password",
+    "description": "Test that login fails with incorrect password",
+    "preconditions": "User account exists",
+    "postconditions": "User remains on login page with error message",
+    "severity": 2,
+    "priority": 1,
+    "suite_id": 1,
+    "tags": ["authentication", "login", "negative"],
+    "steps": [
+      {
+        "position": 1,
+        "action": "Navigate to login page",
+        "expected_result": "Login form is displayed"
+      },
+      {
+        "position": 2,
+        "action": "Enter valid username",
+        "expected_result": "Username is accepted"
+      },
+      {
+        "position": 3,
+        "action": "Enter invalid password",
+        "expected_result": "Password is masked"
+      },
+      {
+        "position": 4,
+        "action": "Click login button",
+        "expected_result": "Error message: 'Invalid credentials' is displayed"
+      }
+    ]
+  },
+  {
+    "title": "Password reset functionality",
+    "description": "Test password reset flow",
+    "preconditions": "User account exists with valid email",
+    "postconditions": "Password reset email is sent",
+    "severity": 3,
+    "priority": 2,
+    "suite_id": 1,
+    "tags": ["authentication", "password-reset"]
+  }
+]
